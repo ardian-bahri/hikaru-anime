@@ -15,7 +15,7 @@ app.use(express.static(path.join(__dirname, '..', 'frontend')));
 app.use('/assets', express.static(path.join(__dirname, '..', 'assets')));
 
 // ─── Simple JSON File Database ──────────────────────────────────────────────
-const DB_PATH = path.join(__dirname, 'db.json');
+const DB_PATH = process.env.VERCEL ? '/tmp/db.json' : path.join(__dirname, 'db.json');
 
 function loadDB() {
   try {
@@ -277,6 +277,10 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'frontend', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`\n  ✨ Hikaru Watch running at http://localhost:${PORT}\n`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n  ✨ Hikaru Watch running at http://localhost:${PORT}\n`);
+  });
+}
+
+module.exports = app;
