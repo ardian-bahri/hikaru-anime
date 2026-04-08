@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hikaru Watch — Streaming Anime & Donghua Sub Indo</title>
+  <meta name="description" content="Hikaru Watch — Platform streaming anime & donghua subtitle Indonesia terlengkap dengan kualitas HD. Nonton anime dan donghua terbaru gratis.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading -->
+  <div class="loading-screen" id="loader">
+    <div class="spinner"></div>
+    <div class="loading-text">Hikaru Watch</div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toasts"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand" onclick="go('home')">
+      <img src="logo.png" class="logo" alt="Logo">
+      <h1>Hikaru Watch</h1>
+    </div>
+
+    <!-- Content Type Switcher -->
+    <div class="content-switcher" id="contentSwitcher">
+      <button class="switcher-btn active" data-mode="anime" onclick="switchMode('anime')">
+        <span class="switcher-icon">🎌</span><span class="switcher-label">Anime</span>
+      </button>
+      <button class="switcher-btn" data-mode="donghua" onclick="switchMode('donghua')">
+        <span class="switcher-icon">🐉</span><span class="switcher-label">Donghua</span>
+      </button>
+      <div class="switcher-indicator" id="switcherIndicator"></div>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" data-page="home" onclick="go('home')"><span>Home</span></button>
+      <button class="nav-link" data-page="ongoing" onclick="go('ongoing')"><span>Ongoing</span></button>
+      <button class="nav-link" data-page="popular" onclick="go('popular')"><span>Popular</span></button>
+      <button class="nav-link" data-page="movies" onclick="go('movies')"><span>Movies</span></button>
+      <button class="nav-link" data-page="genre" onclick="go('genre')"><span>Genre</span></button>
+      <button class="nav-link" data-page="schedule" onclick="go('schedule')"><span>Jadwal</span></button>
+    </div>
+
+    <div class="nav-search" id="navSearchBox">
+      <div style="position: relative;">
+        <input type="text" id="searchInput" placeholder="Cari anime & donghua..." autocomplete="off">
+        <button class="clear-search-btn" id="clearDesktop" onclick="clearSearchInput('searchInput')" aria-label="Bersihkan pencarian">&times;</button>
+      </div>
+      <div id="searchSuggestions" class="search-suggestions"></div>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-icon-btn" onclick="toggleMobileSearch()" title="Search" id="mobileSearchToggle" style="display:none;">
+        🔍
+      </button>
+      <button class="nav-icon-btn" onclick="go('bookmarks')" title="Bookmark">
+        🔖<span class="dot" id="bmDot"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Search -->
+  <div class="mobile-search-panel" id="mobileSearch">
+    <div style="position: relative;">
+      <input type="text" id="mobileSearchInput" placeholder="Cari anime & donghua..."
+             autocomplete="off" onkeydown="if(event.key==='Enter'){doSearch(this.value);this.blur();}">
+      <button class="clear-search-btn" id="clearMobile" onclick="clearSearchInput('mobileSearchInput')" aria-label="Bersihkan pencarian">&times;</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="main" id="main"></main>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-bar">
+    <div class="mobile-bar-items">
+      <button class="mob-item active" data-page="home" onclick="go('home')">
+        <span class="mob-icon">🏠</span>Home
+      </button>
+      <button class="mob-item" data-page="donghua" onclick="switchMode('donghua');go('home')">
+        <span class="mob-icon">🐉</span>Donghua
+      </button>
+      <button class="mob-item" data-page="ongoing" onclick="go('ongoing')">
+        <span class="mob-icon">📺</span>Ongoing
+      </button>
+      <button class="mob-item" data-page="popular" onclick="go('popular')">
+        <span class="mob-icon">🔥</span>Popular
+      </button>
+      <button class="mob-item" data-page="genre" onclick="go('genre')">
+        <span class="mob-icon">📂</span>Genre
+      </button>
+      <button class="mob-item" data-page="bookmarks" onclick="go('bookmarks')">
+        <span class="mob-icon">🔖</span>Saved
+      </button>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer" style="display:none">
+    <div class="footer-inner">
+      <div class="footer-brand"><img src="logo.png" class="flogo" alt="Logo"><span>Hikaru Watch</span></div>
+      <p class="footer-copy">© 2026 Hikaru Watch. All anime & donghua rights belong to their respective owners.</p>
+      <div class="footer-links">
+        <a href="#" onclick="go('home');return false;">Home</a>
+        <a href="#" onclick="go('schedule');return false;">Jadwal</a>
+        <a href="#" onclick="go('bookmarks');return false;">Bookmark</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
