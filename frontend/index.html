@@ -1,117 +1,364 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hikaru Watch — Streaming Anime & Donghua Sub Indo</title>
-  <meta name="description" content="Hikaru Watch — Platform streaming anime & donghua subtitle Indonesia terlengkap dengan kualitas HD. Nonton anime dan donghua terbaru gratis.">
+  <title>Hikaru Watch — Streaming Anime & Donghua Sub Indo Terlengkap</title>
+  <meta name="description" content="Hikaru Watch — Platform streaming anime & donghua subtitle Indonesia terlengkap. Nonton ribuan judul anime dan donghua gratis dengan kualitas HD.">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-  <!-- Loading -->
-  <div class="loading-screen" id="loader">
-    <div class="spinner"></div>
-    <div class="loading-text">Hikaru Watch</div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast-wrap" id="toasts"></div>
-
   <!-- Navbar -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-brand" onclick="go('home')">
-      <img src="logo.png" class="logo" alt="Logo">
-      <h1>Hikaru Watch</h1>
-    </div>
-
-    <!-- Content Type Switcher -->
-    <div class="content-switcher" id="contentSwitcher">
-      <button class="switcher-btn active" data-mode="anime" onclick="switchMode('anime')">
-        <span class="switcher-icon">🎌</span><span class="switcher-label">Anime</span>
-      </button>
-      <button class="switcher-btn" data-mode="donghua" onclick="switchMode('donghua')">
-        <span class="switcher-icon">🐉</span><span class="switcher-label">Donghua</span>
-      </button>
-      <div class="switcher-indicator" id="switcherIndicator"></div>
-    </div>
-
-    <div class="nav-links" id="navLinks">
-      <button class="nav-link active" data-page="home" onclick="go('home')"><span>Home</span></button>
-      <button class="nav-link" data-page="ongoing" onclick="go('ongoing')"><span>Ongoing</span></button>
-      <button class="nav-link" data-page="popular" onclick="go('popular')"><span>Popular</span></button>
-      <button class="nav-link" data-page="movies" onclick="go('movies')"><span>Movies</span></button>
-      <button class="nav-link" data-page="genre" onclick="go('genre')"><span>Genre</span></button>
-      <button class="nav-link" data-page="schedule" onclick="go('schedule')"><span>Jadwal</span></button>
-    </div>
-
-    <div class="nav-search" id="navSearchBox">
-      <div style="position: relative;">
-        <input type="text" id="searchInput" placeholder="Cari anime & donghua..." autocomplete="off">
-        <button class="clear-search-btn" id="clearDesktop" onclick="clearSearchInput('searchInput')" aria-label="Bersihkan pencarian">&times;</button>
+  <nav class="lp-nav" id="lpNav">
+    <div class="lp-nav-inner">
+      <a href="#" class="lp-brand">
+        <img src="logo.png" alt="Hikaru Watch" class="lp-logo">
+        <span>Hikaru Watch</span>
+      </a>
+      <div class="lp-nav-links" id="lpNavLinks">
+        <a href="#features">Fitur</a>
+        <a href="#content">Konten</a>
+        <a href="#how">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
       </div>
-      <div id="searchSuggestions" class="search-suggestions"></div>
-    </div>
-
-    <div class="nav-right">
-      <button class="nav-icon-btn" onclick="toggleMobileSearch()" title="Search" id="mobileSearchToggle" style="display:none;">
-        🔍
-      </button>
-      <button class="nav-icon-btn" onclick="go('bookmarks')" title="Bookmark">
-        🔖<span class="dot" id="bmDot"></span>
+      <a href="/app.html" class="lp-cta-btn">🚀 Mulai Nonton</a>
+      <button class="lp-hamburger" id="lpHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- Mobile Search -->
-  <div class="mobile-search-panel" id="mobileSearch">
-    <div style="position: relative;">
-      <input type="text" id="mobileSearchInput" placeholder="Cari anime & donghua..."
-             autocomplete="off" onkeydown="if(event.key==='Enter'){doSearch(this.value);this.blur();}">
-      <button class="clear-search-btn" id="clearMobile" onclick="clearSearchInput('mobileSearchInput')" aria-label="Bersihkan pencarian">&times;</button>
-    </div>
+  <!-- Mobile Menu -->
+  <div class="lp-mobile-menu" id="lpMobileMenu">
+    <a href="#features" onclick="closeMobileMenu()">Fitur</a>
+    <a href="#content" onclick="closeMobileMenu()">Konten</a>
+    <a href="#how" onclick="closeMobileMenu()">Cara Kerja</a>
+    <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+    <a href="/app.html" class="lp-mobile-cta">🚀 Mulai Nonton</a>
   </div>
 
-  <!-- Main -->
-  <main class="main" id="main"></main>
-
-  <!-- Mobile Nav -->
-  <nav class="mobile-bar">
-    <div class="mobile-bar-items">
-      <button class="mob-item active" data-page="home" onclick="go('home')">
-        <span class="mob-icon">🏠</span>Home
-      </button>
-      <button class="mob-item" data-page="donghua" onclick="switchMode('donghua');go('home')">
-        <span class="mob-icon">🐉</span>Donghua
-      </button>
-      <button class="mob-item" data-page="ongoing" onclick="go('ongoing')">
-        <span class="mob-icon">📺</span>Ongoing
-      </button>
-      <button class="mob-item" data-page="popular" onclick="go('popular')">
-        <span class="mob-icon">🔥</span>Popular
-      </button>
-      <button class="mob-item" data-page="genre" onclick="go('genre')">
-        <span class="mob-icon">📂</span>Genre
-      </button>
-      <button class="mob-item" data-page="bookmarks" onclick="go('bookmarks')">
-        <span class="mob-icon">🔖</span>Saved
-      </button>
+  <!-- Hero -->
+  <section class="lp-hero">
+    <div class="lp-hero-bg">
+      <div class="lp-orb lp-orb-1"></div>
+      <div class="lp-orb lp-orb-2"></div>
+      <div class="lp-orb lp-orb-3"></div>
+      <div class="lp-grid-overlay"></div>
     </div>
-  </nav>
+    <div class="lp-hero-content">
+      <div class="lp-hero-badge">
+        <span class="lp-badge-dot"></span>
+        Platform Streaming #1 Indonesia
+      </div>
+      <h1 class="lp-hero-title">
+        Nonton <span class="lp-gradient-text">Anime</span> &
+        <span class="lp-gradient-text-alt">Donghua</span><br>
+        Subtitle Indonesia
+      </h1>
+      <p class="lp-hero-desc">
+        Ribuan judul anime Jepang dan donghua China tersedia gratis dengan subtitle Indonesia.
+        Kualitas HD, tanpa iklan mengganggu, update setiap hari.
+      </p>
+      <div class="lp-hero-actions">
+        <a href="/app.html" class="lp-btn-primary">
+          <span>▶</span> Mulai Nonton Gratis
+        </a>
+        <a href="#features" class="lp-btn-outline">
+          Pelajari Lebih Lanjut
+        </a>
+      </div>
+      <div class="lp-hero-stats">
+        <div class="lp-stat">
+          <div class="lp-stat-num">10K+</div>
+          <div class="lp-stat-label">Episode</div>
+        </div>
+        <div class="lp-stat-divider"></div>
+        <div class="lp-stat">
+          <div class="lp-stat-num">1000+</div>
+          <div class="lp-stat-label">Judul Anime</div>
+        </div>
+        <div class="lp-stat-divider"></div>
+        <div class="lp-stat">
+          <div class="lp-stat-num">500+</div>
+          <div class="lp-stat-label">Donghua</div>
+        </div>
+        <div class="lp-stat-divider"></div>
+        <div class="lp-stat">
+          <div class="lp-stat-num">24/7</div>
+          <div class="lp-stat-label">Tersedia</div>
+        </div>
+      </div>
+    </div>
+    <div class="lp-hero-visual">
+      <div class="lp-phone-mockup">
+        <div class="lp-phone-screen">
+          <img src="mobile_view.png" alt="Mobile App" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+        </div>
+      </div>
+      <div class="lp-float-card lp-fc-1">
+        <span>🎌</span> Anime Terbaru
+      </div>
+      <div class="lp-float-card lp-fc-2">
+        <span>🐉</span> Donghua China
+      </div>
+      <div class="lp-float-card lp-fc-3">
+        <span>🇮🇩</span> Sub Indo
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="lp-features" id="features">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <div class="lp-section-badge">✨ Fitur Unggulan</div>
+        <h2 class="lp-section-title">Kenapa Pilih <span class="lp-gradient-text">Hikaru Watch</span>?</h2>
+        <p class="lp-section-desc">Kami menghadirkan pengalaman streaming terbaik dengan fitur-fitur modern yang memanjakan kamu.</p>
+      </div>
+      <div class="lp-features-grid">
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">🎌</div>
+          <h3>Anime & Donghua</h3>
+          <p>Dua dunia dalam satu platform. Nikmati anime Jepang dan donghua China terlengkap.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">🇮🇩</div>
+          <h3>Subtitle Indonesia</h3>
+          <p>Semua konten dilengkapi subtitle bahasa Indonesia yang akurat dan mudah dipahami.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">📱</div>
+          <h3>Responsif</h3>
+          <p>Desain yang optimal di semua perangkat — HP, tablet, laptop, dan desktop.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">⚡</div>
+          <h3>Loading Cepat</h3>
+          <p>Server yang stabil dan cepat memastikan streaming tanpa buffering berlebihan.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">🔖</div>
+          <h3>Bookmark</h3>
+          <p>Simpan anime favoritmu dan lanjutkan nonton kapan saja tanpa perlu akun.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">📅</div>
+          <h3>Jadwal Rilis</h3>
+          <p>Pantau jadwal rilis episode terbaru setiap hari agar tidak ketinggalan.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">💬</div>
+          <h3>Komentar & Rating</h3>
+          <p>Berikan pendapatmu dan baca ulasan dari penonton lain untuk setiap anime.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon">🔍</div>
+          <h3>Pencarian Cerdas</h3>
+          <p>Temukan anime atau donghua yang kamu cari dengan fitur pencarian real-time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Showcase -->
+  <section class="lp-content" id="content">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <div class="lp-section-badge">🎬 Koleksi Konten</div>
+        <h2 class="lp-section-title">Dua Dunia, Satu <span class="lp-gradient-text">Platform</span></h2>
+        <p class="lp-section-desc">Beralih antara anime Jepang dan donghua China hanya dengan satu klik.</p>
+      </div>
+      <div class="lp-content-grid">
+        <div class="lp-content-card lp-cc-anime">
+          <div class="lp-cc-glow"></div>
+          <div class="lp-cc-icon">🎌</div>
+          <h3>Anime Jepang</h3>
+          <p>Koleksi lengkap dari Naruto, One Piece, Jujutsu Kaisen, hingga anime seasonal terbaru. Update setiap minggu!</p>
+          <ul class="lp-cc-features">
+            <li>✅ Ongoing & Completed</li>
+            <li>✅ Movies & OVA</li>
+            <li>✅ Top 10 Mingguan</li>
+            <li>✅ 30+ Genre</li>
+          </ul>
+          <a href="/app.html" class="lp-cc-btn lp-cc-btn-anime">Jelajahi Anime →</a>
+        </div>
+        <div class="lp-content-card lp-cc-donghua">
+          <div class="lp-cc-glow"></div>
+          <div class="lp-cc-icon">🐉</div>
+          <h3>Donghua China</h3>
+          <p>Dunia donghua yang semakin populer — Battle Through the Heavens, Soul Land, dan masih banyak lagi.</p>
+          <ul class="lp-cc-features">
+            <li>✅ Latest Release</li>
+            <li>✅ Ongoing & Completed</li>
+            <li>✅ Jadwal Harian</li>
+            <li>✅ Multi-Server</li>
+          </ul>
+          <a href="/app.html" class="lp-cc-btn lp-cc-btn-donghua">Jelajahi Donghua →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="lp-how" id="how">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <div class="lp-section-badge">🎯 Cara Kerja</div>
+        <h2 class="lp-section-title">Mulai Nonton dalam <span class="lp-gradient-text">3 Langkah</span></h2>
+        <p class="lp-section-desc">Tidak perlu registrasi atau unduhan. Langsung nonton!</p>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step">
+          <div class="lp-step-num">01</div>
+          <div class="lp-step-content">
+            <h3>Pilih Konten</h3>
+            <p>Cari anime atau donghua favoritmu menggunakan fitur pencarian atau jelajahi berdasarkan genre, jadwal, dan popularitas.</p>
+          </div>
+        </div>
+        <div class="lp-step-line"></div>
+        <div class="lp-step">
+          <div class="lp-step-num">02</div>
+          <div class="lp-step-content">
+            <h3>Pilih Episode</h3>
+            <p>Pilih episode yang ingin ditonton. Tersedia daftar episode lengkap dengan navigasi prev/next yang mudah.</p>
+          </div>
+        </div>
+        <div class="lp-step-line"></div>
+        <div class="lp-step">
+          <div class="lp-step-num">03</div>
+          <div class="lp-step-content">
+            <h3>Tonton & Nikmati</h3>
+            <p>Pilih server dan kualitas yang kamu inginkan, lalu nikmati streaming dengan subtitle Indonesia!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="lp-faq" id="faq">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <div class="lp-section-badge">❓ FAQ</div>
+        <h2 class="lp-section-title">Pertanyaan yang Sering <span class="lp-gradient-text">Ditanyakan</span></h2>
+      </div>
+      <div class="lp-faq-list">
+        <div class="lp-faq-item" onclick="toggleFaq(this)">
+          <div class="lp-faq-q">
+            <span>Apakah Hikaru Watch gratis?</span>
+            <span class="lp-faq-icon">+</span>
+          </div>
+          <div class="lp-faq-a">Ya, Hikaru Watch sepenuhnya gratis. Kamu bisa menonton semua anime dan donghua tanpa biaya apapun.</div>
+        </div>
+        <div class="lp-faq-item" onclick="toggleFaq(this)">
+          <div class="lp-faq-q">
+            <span>Apakah perlu membuat akun?</span>
+            <span class="lp-faq-icon">+</span>
+          </div>
+          <div class="lp-faq-a">Tidak perlu! Kamu bisa langsung nonton tanpa registrasi. Bookmark dan preferensi disimpan secara lokal di perangkatmu.</div>
+        </div>
+        <div class="lp-faq-item" onclick="toggleFaq(this)">
+          <div class="lp-faq-q">
+            <span>Apa perbedaan anime dan donghua?</span>
+            <span class="lp-faq-icon">+</span>
+          </div>
+          <div class="lp-faq-a">Anime adalah animasi yang berasal dari Jepang, sedangkan donghua adalah animasi dari China. Keduanya memiliki cerita dan gaya seni yang unik dan menarik.</div>
+        </div>
+        <div class="lp-faq-item" onclick="toggleFaq(this)">
+          <div class="lp-faq-q">
+            <span>Bagaimana cara menyimpan anime favorit?</span>
+            <span class="lp-faq-icon">+</span>
+          </div>
+          <div class="lp-faq-a">Cukup buka halaman detail anime, lalu klik tombol "🤍 Bookmark". Anime akan tersimpan dan bisa diakses kapan saja dari menu Saved.</div>
+        </div>
+        <div class="lp-faq-item" onclick="toggleFaq(this)">
+          <div class="lp-faq-q">
+            <span>Apakah bisa diakses di HP?</span>
+            <span class="lp-faq-icon">+</span>
+          </div>
+          <div class="lp-faq-a">Tentu! Hikaru Watch didesain responsif sehingga dapat diakses dengan nyaman di semua perangkat — HP, tablet, laptop, dan PC.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="lp-cta">
+    <div class="lp-container">
+      <div class="lp-cta-box">
+        <div class="lp-cta-glow"></div>
+        <h2>Siap Menonton?</h2>
+        <p>Ribuan episode anime dan donghua menantimu. Mulai streaming sekarang — gratis, tanpa akun!</p>
+        <a href="/app.html" class="lp-btn-primary lp-btn-lg">
+          <span>🚀</span> Mulai Nonton Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="footer" id="footer" style="display:none">
-    <div class="footer-inner">
-      <div class="footer-brand"><img src="logo.png" class="flogo" alt="Logo"><span>Hikaru Watch</span></div>
-      <p class="footer-copy">© 2026 Hikaru Watch. All anime & donghua rights belong to their respective owners.</p>
-      <div class="footer-links">
-        <a href="#" onclick="go('home');return false;">Home</a>
-        <a href="#" onclick="go('schedule');return false;">Jadwal</a>
-        <a href="#" onclick="go('bookmarks');return false;">Bookmark</a>
+  <footer class="lp-footer">
+    <div class="lp-container">
+      <div class="lp-footer-inner">
+        <div class="lp-footer-brand">
+          <img src="logo.png" alt="Hikaru Watch" class="lp-footer-logo">
+          <span>Hikaru Watch</span>
+        </div>
+        <p class="lp-footer-copy">© 2026 Hikaru Watch. All anime & donghua rights belong to their respective owners.</p>
+        <div class="lp-footer-links">
+          <a href="/app.html">Beranda</a>
+          <a href="#features">Fitur</a>
+          <a href="#faq">FAQ</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('lpNav').classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // FAQ toggle
+    function toggleFaq(el) {
+      el.classList.toggle('open');
+    }
+
+    // Hamburger
+    document.getElementById('lpHamburger').addEventListener('click', () => {
+      document.getElementById('lpMobileMenu').classList.toggle('open');
+      document.getElementById('lpHamburger').classList.toggle('open');
+    });
+    function closeMobileMenu() {
+      document.getElementById('lpMobileMenu').classList.remove('open');
+      document.getElementById('lpHamburger').classList.remove('open');
+    }
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.lp-feature-card, .lp-content-card, .lp-step, .lp-faq-item');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
 </body>
 </html>

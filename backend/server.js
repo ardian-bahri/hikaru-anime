@@ -274,7 +274,7 @@ app.post('/api/ratings/:animeId', (req, res) => {
 
 // ─── SPA Fallback ───────────────────────────────────────────────────────────
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'frontend', 'index.html'));
+  res.sendFile(path.join(__dirname, '..', 'frontend', 'app.html'));
 });
 
 if (!process.env.VERCEL) {

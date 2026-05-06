@@ -1,0 +1,70 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Donghua-Specific Styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.btn-donghua {
+  background: var(--donghua-accent-dim);
+  color: white;
+  box-shadow: 0 0 20px rgba(234, 88, 12, 0.25);
+}
+.btn-donghua:hover {
+  background: var(--donghua-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 24px rgba(234, 88, 12, 0.35);
+}
+
+.donghua-hero-label {
+  background: var(--donghua-glow) !important;
+  border-color: rgba(249, 115, 22, 0.3) !important;
+  color: var(--donghua-accent-bright) !important;
+}
+
+.section-bar.donghua-bar {
+  background: var(--donghua-gradient);
+}
+
+.donghua-card:hover {
+  border-color: rgba(249, 115, 22, 0.3);
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.12), var(--shadow-md);
+}
+.donghua-card:hover .card-name { color: var(--donghua-accent-bright); }
+.donghua-card:hover .card-play-icon {
+  background: var(--donghua-accent-dim);
+  box-shadow: 0 0 24px rgba(234, 88, 12, 0.4);
+}
+
+.donghua-tag {
+  background: rgba(249, 115, 22, 0.2) !important;
+  color: var(--donghua-accent-bright) !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.03em;
+}
+
+.donghua-type-badge {
+  color: var(--donghua-accent-bright);
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.genre-card.donghua-genre:hover {
+  border-color: var(--donghua-accent);
+  color: var(--donghua-accent-bright);
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.12);
+}
+
+.genre-chip.donghua-chip {
+  background: var(--donghua-glow);
+  border-color: rgba(249, 115, 22, 0.25);
+  color: var(--donghua-accent-bright);
+  cursor: pointer;
+}
+.genre-chip.donghua-chip:hover {
+  background: var(--donghua-glow-strong);
+}
+
+.donghua-ep-list {
+  grid-template-columns: 1fr;
+}
+
+.donghua-sched-day { background: var(--donghua-glow-strong); }
+.sched-day.donghua-today { background: var(--donghua-gradient); }

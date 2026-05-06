@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Responsive Breakpoints
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-search { display: none; }
+
+  /* Content switcher stays in navbar flow on mobile, next to brand */
+  .content-switcher {
+    margin-left: 12px;
+  }
+  .switcher-label { display: none; }
+  .switcher-btn { padding: 5px 12px; }
+  .switcher-icon { font-size: 0.85rem; }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 0 16px; height: 56px; }
+  .main { padding-top: 56px; padding-bottom: 64px; }
+  .container { padding: 0 16px; }
+
+  .hero { height: 320px; }
+  .hero-body { bottom: 48px; left: 24px; right: 20%; }
+  .hero-title { font-size: 1.4rem; }
+  .hero-dots { left: 24px; bottom: 16px; }
+
+  .grid { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; }
+
+  .detail-top { flex-direction: column; align-items: center; text-align: center; }
+  .detail-poster { width: 160px; }
+  .detail-genres { justify-content: center; }
+  .detail-btns { justify-content: center; }
+  .ep-list { grid-template-columns: 1fr; }
+
+  .mobile-bar { display: block; }
+  .footer { padding-bottom: 80px; }
+  .footer-inner { flex-direction: column; gap: 12px; text-align: center; }
+  .section-title { font-size: 1.1rem; }
+
+  .content-switcher {
+    margin-left: 10px;
+    padding: 2px;
+  }
+  .switcher-btn { padding: 4px 10px; font-size: 0.72rem; }
+  .switcher-icon { font-size: 0.8rem; }
+
+  .nav-brand h1 { font-size: 1rem; }
+  .nav-brand .logo { width: 28px; height: 28px; }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hero { height: 280px; }
+  .hero-title { font-size: 1.2rem; }
+  .hero-btns { flex-direction: column; }
+  .player-bar { flex-direction: column; align-items: flex-start; }
+
+  .nav-brand h1 { font-size: 0.9rem; }
+  .content-switcher { margin-left: 8px; }
+  .switcher-btn { padding: 4px 8px; }
+}
