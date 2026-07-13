@@ -233,6 +233,8 @@
   cursor: pointer;
   border-bottom: 1px solid var(--border);
   transition: background var(--dur-fast) var(--ease);
+  text-decoration: none;
+  color: inherit;
 }
 .search-sugg-item:last-child { border-bottom: none; }
 .search-sugg-item:hover { background: var(--bg-hover); }

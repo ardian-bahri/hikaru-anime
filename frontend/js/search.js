@@ -34,11 +34,11 @@ async function showSearchSuggestions(q) {
         container.innerHTML = '<div style="padding:10px 14px;color:var(--text-400);font-size:0.85rem">Tidak ditemukan</div>';
       } else {
         container.innerHTML = list.map(a => `
-          <div class="search-sugg-item" onclick="S_hideSearch(); go('donghuaDetail',{slug:'${a.slug}'})">
+          <a href="#donghuaDetail/${a.slug}" class="search-sugg-item" onclick="event.preventDefault(); S_hideSearch(); go('donghuaDetail',{slug:'${a.slug}'})">
             <img src="${a.poster}" class="search-sugg-img" alt="${esc(a.title)}">
             <div class="search-sugg-title">${esc(a.title)}</div>
             <span class="search-sugg-badge donghua">Donghua</span>
-          </div>
+          </a>
         `).join('');
       }
     } else {
@@ -48,10 +48,10 @@ async function showSearchSuggestions(q) {
         container.innerHTML = '<div style="padding:10px 14px;color:var(--text-400);font-size:0.85rem">Tidak ditemukan</div>';
       } else {
         container.innerHTML = list.map(a => `
-          <div class="search-sugg-item" onclick="S_hideSearch(); go('detail',{id:'${a.animeId}'})">
+          <a href="#detail/${a.animeId}" class="search-sugg-item" onclick="event.preventDefault(); S_hideSearch(); go('detail',{id:'${a.animeId}'})">
             <img src="${a.poster}" class="search-sugg-img" alt="${esc(a.title)}">
             <div class="search-sugg-title">${esc(a.title)}</div>
-          </div>
+          </a>
         `).join('');
       }
     }

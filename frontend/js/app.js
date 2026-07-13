@@ -5,7 +5,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   updateBmDot();
   initModeSwitcher();
-  go('home');
+
+  // Parse hash route for deep-linking (e.g. "Open link in new tab")
+  const hash = window.location.hash.replace(/^#/, '');
+  if (hash) {
+    const parts = hash.split('/');
+    const page = parts[0];
+    const id = parts.slice(1).join('/');
+    switch (page) {
+      case 'detail': go('detail', { id }); break;
+      case 'donghuaDetail': go('donghuaDetail', { slug: id }); break;
+      case 'watch': go('watch', { epId: id, animeId: '' }); break;
+      case 'donghuaWatch': go('donghuaWatch', { slug: id, detailSlug: '' }); break;
+      case 'search': go('search', { q: decodeURIComponent(id) }); break;
+      default: go('home'); break;
+    }
+  } else {
+    go('home');
+  }
   initScroll();
   initMobileSearchBtn();
   setTimeout(() => document.getElementById('loader').classList.add('gone'), 600);
