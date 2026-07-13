@@ -228,21 +228,62 @@ function buildWatch(ep, animeId) {
     </div>`;
 
   window._wq = qs;
+
+  // ── Auto-select saved quality & server preference ──
+  if (qs.length) {
+    const savedQuality = localStorage.getItem('hk-pref-quality');
+    const savedServer = localStorage.getItem('hk-pref-server');
+    let qIdx = 0;
+    if (savedQuality) {
+      const found = qs.findIndex(q => q.title === savedQuality);
+      if (found > -1) qIdx = found;
+    }
+    // Activate the preferred quality tab
+    document.querySelectorAll('#qTabs .q-tab').forEach((t, j) => t.classList.toggle('active', j === qIdx));
+    // Render its server list
+    const sg = document.getElementById('srvGroup');
+    const srvs = qs[qIdx].serverList;
+    sg.innerHTML = `<label>Server:</label>${srvs.map((s, j) => `<button class="srv-btn" onclick="pickServer('${s.serverId}',this)">${s.title}</button>`).join('')}`;
+    // Pick the preferred server (or fall back to the first)
+    let srvIdx = 0;
+    if (savedServer) {
+      const found = srvs.findIndex(s => s.title === savedServer);
+      if (found > -1) srvIdx = found;
+    }
+    const srvBtns = sg.querySelectorAll('.srv-btn');
+    if (srvBtns[srvIdx]) {
+      srvBtns[srvIdx].classList.add('active');
+      pickServer(srvs[srvIdx].serverId, srvBtns[srvIdx]);
+    }
+  }
 }
 
 function pickQuality(i) {
   const qs = window._wq || [];
   if (!qs[i]) return;
+  // Save quality preference
+  localStorage.setItem('hk-pref-quality', qs[i].title);
   document.querySelectorAll('#qTabs .q-tab').forEach((t, j) => t.classList.toggle('active', j === i));
   const sg = document.getElementById('srvGroup');
   const srvs = qs[i].serverList;
-  sg.innerHTML = `<label>Server:</label>${srvs.map((s, j) => `<button class="srv-btn ${j===0?'active':''}" onclick="pickServer('${s.serverId}',this)">${s.title}</button>`).join('')}`;
-  if (srvs.length) pickServer(srvs[0].serverId, sg.querySelectorAll('.srv-btn')[0]);
+  // Check if there's a saved server preference to auto-select
+  const savedServer = localStorage.getItem('hk-pref-server');
+  let autoIdx = 0;
+  if (savedServer) {
+    const found = srvs.findIndex(s => s.title === savedServer);
+    if (found > -1) autoIdx = found;
+  }
+  sg.innerHTML = `<label>Server:</label>${srvs.map((s, j) => `<button class="srv-btn ${j===autoIdx?'active':''}" onclick="pickServer('${s.serverId}',this)">${s.title}</button>`).join('')}`;
+  if (srvs.length) pickServer(srvs[autoIdx].serverId, sg.querySelectorAll('.srv-btn')[autoIdx]);
 }
 
 async function pickServer(id, btn) {
   document.querySelectorAll('.srv-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    // Save server preference by its display name
+    localStorage.setItem('hk-pref-server', btn.textContent.trim());
+  }
   try {
     const d = (await api(`/server/${id}`)).data;
     if (d?.url) {

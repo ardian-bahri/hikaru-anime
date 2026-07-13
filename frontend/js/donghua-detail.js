@@ -118,7 +118,14 @@ function buildDonghuaWatch(ep, detailSlug) {
   const m = document.getElementById('main');
   const streaming = ep.streaming || {};
   const servers = streaming.servers || [];
-  const mainUrl = streaming.main_url?.url || (servers.length ? servers[0].url : '');
+  const savedDonghuaServer = localStorage.getItem('hk-pref-donghua-server');
+  // Find preferred server index
+  let autoIdx = 0;
+  if (savedDonghuaServer && servers.length) {
+    const found = servers.findIndex(s => s.name === savedDonghuaServer);
+    if (found > -1) autoIdx = found;
+  }
+  const mainUrl = servers.length ? servers[autoIdx].url : (streaming.main_url?.url || '');
   const nav = ep.navigation || {};
 
   m.innerHTML = `
@@ -133,7 +140,7 @@ function buildDonghuaWatch(ep, detailSlug) {
           ${servers.length ? `
             <div class="server-group" id="srvGroup">
               <label>Server:</label>
-              ${servers.map((s, i) => `<button class="srv-btn ${i === 0 ? 'active' : ''}" onclick="pickDonghuaServer('${encodeURIComponent(s.url)}',this)">${esc(s.name)}</button>`).join('')}
+              ${servers.map((s, i) => `<button class="srv-btn ${i === autoIdx ? 'active' : ''}" onclick="pickDonghuaServer('${encodeURIComponent(s.url)}',this)">${esc(s.name)}</button>`).join('')}
             </div>
           ` : ''}
         </div>
@@ -148,6 +155,10 @@ function buildDonghuaWatch(ep, detailSlug) {
 function pickDonghuaServer(encodedUrl, btn) {
   const url = decodeURIComponent(encodedUrl);
   document.querySelectorAll('.srv-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    // Save donghua server preference
+    localStorage.setItem('hk-pref-donghua-server', btn.textContent.trim());
+  }
   document.getElementById('playerBox').innerHTML = `<iframe src="${url}" allowfullscreen allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
 }
